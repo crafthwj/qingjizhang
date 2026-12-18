@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轻记账 · 帮助与支持 / Help &amp; Support</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; color: #1f2421; background: #faf8f5; }
+  @media (prefers-color-scheme: dark) { body { color: #e9e7e3; background: #17181a; } h1,h2{color:#f2f0ec} }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 26px 0 6px; }
+  h3 { font-size: 15px; margin: 18px 0 4px; }
+  .muted { color: #7b776f; font-size: 13px; }
+  details { border-bottom: 1px solid rgba(128,128,128,.22); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p, details ul { margin: 8px 0 0; }
+  a { color: #2f5d50; }
+  .switch { margin: 12px 0 24px; }
+  .switch button { font: inherit; padding: 6px 14px; border-radius: 8px; cursor: pointer;
+     border: 1px solid #d6d2ca; background: transparent; color: inherit; margin-right: 8px; }
+  .switch button.on { background: #2f5d50; color: #fff; border-color: #2f5d50; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <button id="bzh" class="on" onclick="show('zh')">中文</button>
+  <button id="ben" onclick="show('en')">English</button>
+</div>
+
+<section id="zh">
+  <h1>轻记账 帮助与支持</h1>
+  <p class="muted">版本 1.0.0 · 更新于 2026-12-14</p>
+
+  <h2>常见问题</h2>
+
+  <details open>
+    <summary>换手机怎么把数据搬过去？</summary>
+    <p>旧手机：我的 → 备份与恢复 → <b>保存到手机</b> 或「完整备份（含票据图片）」<br>
+    新手机：我的 → 备份与恢复 → <b>从文件导入</b> → 选那个 JSON / zip 文件 → 选「合并」→ 开始导入。</p>
+    <p>合并不会覆盖新机已有数据、重复导入不会翻倍。</p>
+  </details>
+
+  <details>
+    <summary>语音说金额没反应／一直提示没有语音服务？</summary>
+    <p>1.0 版用<b>离线识别模型</b>：第一次点麦克风会下载约 24MB 模型（国内走 hf-mirror 镜像）。<br>
+    下载失败会显示「重试」；仍失败可换 Wi-Fi 再试。<br>
+    确认「设置 → 轻记账 → 麦克风」是打开的。</p>
+  </details>
+
+  <details>
+    <summary>说话能识别，但金额不对？</summary>
+    <p>支持的读法：`三十五`、`三十五块五`、`两块五毛`、`28.5`、`12元3毛5分`。<br>
+    建议先说数字再说用途，例如「三十五块五 午饭」。</p>
+  </details>
+
+  <details>
+    <summary>拍小票没识别出金额？</summary>
+    <p>保持小票平整、光线充足、金额区域正对镜头；识别只在本机进行，不会上传图片。</p>
+  </details>
+
+  <details>
+    <summary>怎么设预算？</summary>
+    <p>底部「预算」→ 点分类设置金额；超支会在首页和预算页标红。长按分类可一键清除。</p>
+  </details>
+
+  <details>
+    <summary>固定支出／订阅怎么自动生成？</summary>
+    <p>「我的 → 固定支出」新建规则（每月几号、是否自动入账）。<br>
+    已有几个月历史账单的话，点右上角「识别订阅」能自动找出每月同额支出。</p>
+  </details>
+
+  <details>
+    <summary>储蓄目标怎么用？</summary>
+    <p>我的 → 储蓄目标 → 新建（名称 + 目标金额）；点目标「存入」一笔，进度条自动更新，达成显示 🎉。</p>
+  </details>
+
+  <details>
+    <summary>数据存在哪？安全吗？</summary>
+    <p>只存在你手机本地数据库（默认加密）。App 没有账号、没有服务器，也没有广告和统计 SDK。<br>
+    可以在「我的 → 生物识别解锁」打开面容/指纹，离开超过 1 分钟再回来需要解锁。</p>
+  </details>
+
+  <details>
+    <summary>删错了怎么找回？</summary>
+    <p>明细左滑删除后点「撤销」；或到「我的 → 回收站」恢复。彻底删除会同时清掉票据图片，无法恢复。</p>
+  </details>
+
+  <details>
+    <summary>能导出到 Excel 吗？</summary>
+    <p>我的 → 导出账目 CSV，用 Excel / Numbers 直接打开；也可以导出 JSON 做完整备份。</p>
+  </details>
+
+  <h2>还解决不了？</h2>
+  <p>邮件联系：<a href="mailto:29879448@qq.com?subject=%E8%BD%BB%E8%AE%B0%E8%B4%A6%E5%8F%8D%E9%A6%88">29879448@qq.com</a><br>
+   App 内也可以：我的 → 意见反馈 → 用邮件发送（会带上类型和内容）。<br>
+   请附上：手机型号、系统版本、App 版本，以及复现步骤。</p>
+</section>
+
+<section id="en" hidden>
+  <h1>Light Ledger Help &amp; Support</h1>
+  <p class="muted">Version 1.0.0 · Updated 2026-12-14</p>
+
+  <h2>FAQ</h2>
+
+  <details open>
+    <summary>How do I move my data to a new phone?</summary>
+    <p>Old phone: Me → Backup &amp; Restore → <b>Save to phone</b> (or “Full backup with receipts”).<br>
+    New phone: Me → Backup &amp; Restore → <b>Import from file</b> → pick the JSON/zip → choose “Merge” → Start import.</p>
+    <p>Merge keeps existing data and de-duplicates repeated imports.</p>
+  </details>
+
+  <details>
+    <summary>Voice entry doesn't respond / says no speech service?</summary>
+    <p>Version 1.0 uses an <b>on-device model</b>: the first tap downloads ~24 MB (mirrored for mainland China).<br>
+    If the download fails you'll see a Retry button; try again on Wi-Fi. Also check Settings → Light Ledger → Microphone.</p>
+  </details>
+
+  <details>
+    <summary>It hears me but the amount is wrong?</summary>
+    <p>Supported forms include “35”, “35.5”, “two fifty”, “12 yuan 3 jiao 5 fen”. Say the number first, then the purpose.</p>
+  </details>
+
+  <details>
+    <summary>Receipt scan didn't find the amount?</summary>
+    <p>Keep the receipt flat and well lit. OCR runs entirely on device; images are never uploaded.</p>
+  </details>
+
+  <details>
+    <summary>How do budgets work?</summary>
+    <p>Budget tab → tap a category to set an amount. Overspending turns red on Home and Budget. Long-press a category to clear it.</p>
+  </details>
+
+  <details>
+    <summary>How do recurring bills / subscriptions work?</summary>
+    <p>Me → Recurring bills → New rule (day of month, auto-post). If you already have history, tap “Detect subscriptions” to find monthly charges with the same amount.</p>
+  </details>
+
+  <details>
+    <summary>How do savings goals work?</summary>
+    <p>Me → Savings goals → New (name + target); tap a goal to deposit. Progress updates automatically and shows 🎉 when reached.</p>
+  </details>
+
+  <details>
+    <summary>Where is my data? Is it safe?</summary>
+    <p>Only in your phone's local encrypted database. No account, no server, no ads or analytics SDKs.<br>
+    Enable Face ID / Touch ID in Me to lock the app after one minute in the background.</p>
+  </details>
+
+  <details>
+    <summary>I deleted something by mistake.</summary>
+    <p>Tap Undo after a swipe-delete, or restore from Me → Trash. Permanent deletion also removes receipt images and cannot be undone.</p>
+  </details>
+
+  <details>
+    <summary>Can I export to Excel?</summary>
+    <p>Me → Export CSV opens in Excel/Numbers; Me → Backup exports JSON for a full backup.</p>
+  </details>
+
+  <h2>Still stuck?</h2>
+  <p>Email <a href="mailto:29879448@qq.com?subject=Light%20Ledger%20feedback">29879448@qq.com</a>, or use Me → Feedback → Send by email inside the app.<br>
+  Please include device model, OS version, app version and steps to reproduce.</p>
+</section>
+
+<script>
+function show(lang) {
+  document.getElementById('zh').hidden = lang !== 'zh';
+  document.getElementById('en').hidden = lang !== 'en';
+  document.getElementById('bzh').className = lang === 'zh' ? 'on' : '';
+  document.getElementById('ben').className = lang === 'en' ? 'on' : '';
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+}
+</script>
+</body>
+</html>
